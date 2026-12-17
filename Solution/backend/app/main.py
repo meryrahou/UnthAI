@@ -22,7 +22,13 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_CSV_PATH = os.path.join(BASE_DIR, "../data/FinalDataset.csv")
 
 CSV_PATH = os.getenv("CSV_PATH", DEFAULT_CSV_PATH)
-SECRET_KEY = os.getenv("SECRET_KEY", "unthai_super_secret_key")
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    # Never fall back to a key written in the code: anyone could forge login tokens with it.
+    # A random key is safe but changes on every restart (users get logged out), so set SECRET_KEY.
+    import secrets
+    SECRET_KEY = secrets.token_urlsafe(32)
+    print("WARNING: SECRET_KEY is not set; using a temporary random key. Set SECRET_KEY in .env or the host's environment.")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 600
 
