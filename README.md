@@ -14,7 +14,7 @@ A lighter, deployable copy of the dashboard lives in [UnthAI_Demo](https://githu
 ## Tech stack
 
 - **Data / NLP**: Python, pandas, Playwright (+ playwright-stealth), emoji, scikit-learn, PyTorch, Hugging Face Transformers (`UBC-NLP/MARBERT`, `alger-ia/dziribert`), Jupyter
-- **Backend**: FastAPI, Uvicorn, JWT auth (python-jose, passlib)
+- **Backend**: FastAPI, Uvicorn, JWT auth (PyJWT, passlib)
 - **Frontend**: React + Vite, Recharts, D3 word cloud
 
 ## Project structure
