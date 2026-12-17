@@ -1,7 +1,7 @@
 fastapi
 uvicorn
 pandas
-python-jose[cryptography]
+PyJWT>=2.10
 passlib[bcrypt]
 python-multipart
 pydantic-settings
