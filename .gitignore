@@ -1,6 +1,7 @@
 venv/
 __pycache__/
 *.png
+!Solution/frontend/src/assets/*.png
 .DS_Store
 01_collection/scraped_video_ids.txt
 01_collection/tiktok_dataset.csv

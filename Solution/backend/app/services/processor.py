@@ -54,7 +54,15 @@ def process_data(csv_path):
         return pd.DataFrame()
 
 if __name__ == "__main__":
-    CSV_PATH = "/Users/mery/GitHub/UnthAI/03_annotation/annotation_part_1.csv"
-    processed = process_data(CSV_PATH)
-    processed.to_csv("/Users/mery/GitHub/UnthAI/Solution/backend/processed_san_benito.csv", index=False)
-    print("Processed file created at Solution/backend/processed_san_benito.csv")
+    # Usage: python processor.py [input_csv] [output_csv]
+    # Defaults are resolved from the repo root, so this runs on any machine.
+    import sys
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parents[4]
+    csv_path = Path(sys.argv[1]) if len(sys.argv) > 1 else repo_root / "03_annotation" / "annotation_part_1.csv"
+    out_path = Path(sys.argv[2]) if len(sys.argv) > 2 else repo_root / "Solution" / "backend" / "processed_san_benito.csv"
+
+    processed = process_data(csv_path)
+    processed.to_csv(out_path, index=False)
+    print(f"Processed file created at {out_path}")
